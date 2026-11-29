@@ -11,7 +11,7 @@
 		"url": "https://github.com/swissspidy/disable-embeds/issues"
 	},
 	"engines": {
-		"node": ">=20"
+		"node": ">=22.22.2"
 	},
 	"dependencies": {
 		"@wordpress/blocks": "^17.2.0",
@@ -21,7 +21,8 @@
 		"@playwright/test": "^1.65.1",
 		"@wordpress/e2e-test-utils-playwright": "^3.3.0",
 		"@wordpress/env": "^12.2.0",
-		"@wordpress/scripts": "^34.2.0",
+		"@wordpress/scripts": "^37.2.0",
+		"monocart-coverage-reports": "^3.3.1",
 		"monocart-reporter": "^2.15.1",
 		"typescript": "^6.0.3",
 		"webpack-cli": "^7.3.1"
