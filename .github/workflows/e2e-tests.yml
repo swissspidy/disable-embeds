@@ -16,8 +16,16 @@ permissions: {}
 
 jobs:
   e2e-tests:
-    name: E2E Tests
+    name: E2E Tests (WP ${{ matrix.wp }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - wp: latest
+          core: ''
+        - wp: 7.2-RC3
+          core: 'https://wordpress.org/wordpress-7.2-RC3.zip'
     steps:
     - name: Checkout
       uses: actions/checkout@v7
@@ -48,6 +56,9 @@ jobs:
       env:
         COLLECT_COVERAGE: true
         PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: true
+        # Overrides the `core` setting from `.wp-env.json`. Empty means the
+        # latest stable release.
+        WP_ENV_CORE: ${{ matrix.core }}
 
     - name: Upload code coverage report
       uses: codecov/codecov-action@v7.1.1
@@ -61,6 +72,6 @@ jobs:
       uses: actions/upload-artifact@v7
       if: always()
       with:
-        name: failures-artifacts
+        name: failures-artifacts-${{ matrix.wp }}
         path: artifacts
         if-no-files-found: ignore
