@@ -6,7 +6,7 @@ import { test, expect } from '../fixtures';
 /**
  * Makes sure the suite runs against the WordPress version CI asked for.
  *
- * Set `EXPECTED_WP_VERSION` (e.g. `7.2-RC3`) to assert the running version.
+ * Set `EXPECTED_WP_VERSION` (e.g. `7.2`) to assert the running version.
  * Without it, the running version is only reported.
  */
 test.describe( 'WordPress version', () => {
